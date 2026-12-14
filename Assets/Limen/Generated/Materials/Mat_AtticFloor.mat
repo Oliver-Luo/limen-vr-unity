@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mat_AtticFloor
+  m_Shader: {fileID: 4800000, guid: f99cf8e273ff243c4a53aa23465eb6a9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 0d24c0c8959a248c2a2bd2ea0992a1ff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: ffea5fdd945004c6fbd60d918401b3f8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AOStrength: 1
+    - _AtticLocalLights: 1
+    - _BumpScale: 1.05
+    - _EmissionStrength: 0
+    - _FogDensity: 0.0044
+    - _FogStart: 26
+    - _HeightGradientStrength: 0.14
+    - _HeightMax: 1
+    - _HeightMin: -0.2
+    - _HorizonGlow: 0.84
+    - _Smoothness: 0.28
+    - _StencilComp: 8
+    - _StencilRef: 0
+    - _SunSize: 0.008
+    - _UsePbrTex: 1
+    m_Colors:
+    - _AlbedoGain: {r: 1.55, g: 1.5, b: 1.44, a: 0.9}
+    - _BottomTint: {r: 0.19607843, g: 0.21568628, b: 0.26666668, a: 1}
+    - _DarkSideColor: {r: 0.23529412, g: 0.25490198, b: 0.30980393, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GroundFogColor: {r: 0.32156864, g: 0.28627452, b: 0.34901962, a: 1}
+    - _HorizonColor: {r: 0.7882353, g: 0.5882353, b: 0.42745098, a: 1}
+    - _KeyLightColor: {r: 1.18, g: 1.02, b: 0.84, a: 1}
+    - _LightDir: {r: 0.5802902, g: 0.65032524, b: -0.4902452, a: 0}
+    - _LitSideColor: {r: 0.4392157, g: 0.30980393, b: 0.21960784, a: 1}
+    - _MidSkyColor: {r: 0.19215687, g: 0.22745098, b: 0.36078432, a: 1}
+    - _SunColor: {r: 0.9490196, g: 0.7882353, b: 0.5411765, a: 1}
+    - _SunDir: {r: 0.45215285, g: 0.3416266, b: 0.823923, a: 0}
+    - _TexTileScale: {r: 0.365, g: 0.365, b: 1, a: 1}
+    - _TopColor: {r: 0.5568628, g: 0.40784314, b: 0.29411766, a: 1}
+    - _ZenithColor: {r: 0.09803922, g: 0.12941177, b: 0.22745098, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
