@@ -24,18 +24,18 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: f6e179ccecf964e00a8e9cd14558cebc, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7c2fb928ba58242c5bc5492f083d9714, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 35b4886e44b664a4faa91387e0a18578, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2e9e184ac598a4afbb398658b7d5fd11, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AOStrength: 1
     - _AtticLocalLights: 0
-    - _BumpScale: 1.15
+    - _BumpScale: 0.9
     - _EmissionStrength: 0
     - _FogDensity: 0.0092
     - _FogStart: 18
@@ -43,13 +43,13 @@ Material:
     - _HeightMax: 28
     - _HeightMin: -2
     - _HorizonGlow: 0.34
-    - _Smoothness: 0.34
+    - _Smoothness: 0.42
     - _StencilComp: 3
     - _StencilRef: 2
     - _SunSize: 0.002
-    - _UsePbrTex: 1
+    - _UsePbrTex: 2
     m_Colors:
-    - _AlbedoGain: {r: 0.46, g: 0.53, b: 0.66, a: 0.84}
+    - _AlbedoGain: {r: 0.92, g: 0.96, b: 1.04, a: 0.95}
     - _BottomTint: {r: 0.13333334, g: 0.16862746, b: 0.23137255, a: 1}
     - _DarkSideColor: {r: 0.17254902, g: 0.21568628, b: 0.2901961, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -61,7 +61,7 @@ Material:
     - _MidSkyColor: {r: 0.1764706, g: 0.23921569, b: 0.34117648, a: 1}
     - _SunColor: {r: 0.84705883, g: 0.80784315, b: 0.7137255, a: 1}
     - _SunDir: {r: -0.46424097, g: 0.43522593, b: 0.77140045, a: 0}
-    - _TexTileScale: {r: 0.24, g: 0.24, b: 0, a: 0.72}
+    - _TexTileScale: {r: 1, g: 1, b: 1.45, a: 0.92}
     - _TopColor: {r: 0.4392157, g: 0.49019608, b: 0.56078434, a: 1}
     - _ZenithColor: {r: 0.13333334, g: 0.17254902, b: 0.25882354, a: 1}
   m_BuildTextureStacks: []

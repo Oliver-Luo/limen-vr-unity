@@ -314,7 +314,7 @@ namespace Limen
                         // Fixed +36 deg reserved strictly for instant snap capture; continuous runtime never jumps at p >= 0.999!
                         float yawDeg = snapMode ? 36f : (p * (28.0f / 12.0f) * 360f - 48f);
                         _vig3ContinuousYawDeg = yawDeg;
-                        vig3LighthouseSweepBeam.localRotation = Quaternion.Euler(0f, yawDeg, 0f) * Quaternion.Euler(68f, 0f, 0f);
+                        vig3LighthouseSweepBeam.localRotation = Quaternion.Euler(0f, yawDeg, 0f) * Quaternion.Euler(76f, 0f, 0f);
                         SyncLighthouseSweepToWater(true);
                     }
                     if (vig3ConstellationArchesNear != null)
@@ -402,7 +402,7 @@ namespace Limen
                     // Smooth 12.0-second revolution (30 deg/sec) continuing seamlessly from _vig3ContinuousYawDeg (ZERO angle jump!)
                     if (vig3LighthouseSweepBeam != null)
                     {
-                        vig3LighthouseSweepBeam.localRotation = Quaternion.Euler(0f, _vig3ContinuousYawDeg + holdTime * 30.0f, 0f) * Quaternion.Euler(68f, 0f, 0f);
+                        vig3LighthouseSweepBeam.localRotation = Quaternion.Euler(0f, _vig3ContinuousYawDeg + holdTime * 30.0f, 0f) * Quaternion.Euler(76f, 0f, 0f);
                         SyncLighthouseSweepToWater(true);
                     }
                     break;

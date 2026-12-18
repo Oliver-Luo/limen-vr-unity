@@ -43,7 +43,7 @@ namespace Limen
         public Transform giantLampSwayShadow;
         public Transform finaleCreatorHand;
         public Vector3 creatorHandIndexTipLocal = new Vector3(-6.18f, -24.22f, -4.36f);
-        public Vector3 lampSwitchContactLocalPos = new Vector3(6.3f, 18.825f, 13.1f);
+        public Vector3 lampSwitchContactLocalPos = new Vector3(9.38f, 17.25f, 15.63f);
         public GameObject giantLampLightCone;
         public GameObject giantLampLightPool;
         public GameObject finaleTitleCard;

@@ -356,9 +356,9 @@ public static class LimenSceneBuilder
     {
         PlayerSettings.companyName = "OliverLuo";
         PlayerSettings.productName = "LIMEN";
-        PlayerSettings.bundleVersion = "5.0.0";
+        PlayerSettings.bundleVersion = "6.0.0";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.oliverluo.limen");
-        PlayerSettings.Android.bundleVersionCode = 5;
+        PlayerSettings.Android.bundleVersionCode = 6;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
@@ -554,6 +554,8 @@ public static class LimenSceneBuilder
         Texture2D texRelic3Normal  = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_Relic3_BronzeCube_Normal.png",    isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
         Texture2D texLanternAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_AtticOilLantern_Albedo.png",      isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
         Texture2D texLanternNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_AtticOilLantern_Normal.png",      isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texGiantLampAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBrassLamp_Albedo.png",     isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texGiantLampNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBrassLamp_Normal.png",     isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
 
         Material matPlaster = CreateTriTonePbrMat(
             "Mat_AtticPlaster", LimenPalette.AtticPlaster, LimenPalette.AtticFinaleSky,
@@ -651,7 +653,14 @@ public static class LimenSceneBuilder
         Material matBookNavy = CreateTriToneMat("Mat_GiantBookNavy", LimenPalette.GiantBookNavy, LimenPalette.GiantBackdropFog, Color.black, 0f);
         Material matBookOchre = CreateTriToneMat("Mat_GiantBookOchre", LimenPalette.GiantBookOchre, LimenPalette.GiantBackdropFog, Color.black, 0f);
         Material matBookPages = CreateTriToneMat("Mat_GiantBookPages", LimenPalette.GiantBookPages, LimenPalette.GiantBackdropFog, Color.black, 0f);
-        Material matGiantBrass = CreateTriToneMat("Mat_GiantBrassLamp", LimenPalette.AtticPlaster, LimenPalette.GiantBackdropFog, LimenPalette.SoftBrass, 0.16f);
+        Material matGiantBrass = CreateTriTonePbrMat(
+            "Mat_GiantBrassLamp", LimenPalette.PlaqueBrassLit, LimenPalette.GiantBackdropFog,
+            texGiantLampAlbedo, texGiantLampNormal,
+            bumpScale: 0.85f, smoothness: 0.68f,
+            albedoGain: new Vector4(1.12f, 1.08f, 1.02f, 1.04f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.50f, 0.96f),
+            emission: LimenPalette.SoftBrass, emissionStrength: 0.16f,
+            usePbrMode: 2.0f);
         Material matPencilBody = CreateTriToneMat("Mat_GiantPencilBody", LimenPalette.GiantPencilBody, LimenPalette.GiantBackdropFog, Color.black, 0f);
         Material matPencilWood = CreateTriToneMat("Mat_GiantPencilWood", LimenPalette.GiantPencilWood, LimenPalette.GiantBackdropFog, Color.black, 0f);
 
@@ -1224,22 +1233,13 @@ public static class LimenSceneBuilder
         CreateMeshObject("PencilShaft", pencilRoot.transform, pencilBodyMesh, matPencilBody, Vector3.zero, Quaternion.identity);
         CreateMeshObject("PencilTip", pencilRoot.transform, pencilTipMesh, matPencilWood, Vector3.zero, Quaternion.identity);
 
-        // Colossal Brass Architect's Desk Lamp
-        var brassParts = new List<CombineInstance>();
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(4.6f, 0.9f, 4.6f), 0.14f), new Vector3(10.8f, 5.52f, 16.8f), Quaternion.Euler(0, -18f, 0));
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(3.2f, 0.7f, 3.2f), 0.14f), new Vector3(10.8f, 6.25f, 16.8f), Quaternion.Euler(0, -18f, 0));
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.55f, 8.8f, 0.55f), 0.10f), new Vector3(11.6f, 10.2f, 16.6f), Quaternion.Euler(0, 0, -12f));
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(1.1f, 1.1f, 1.1f), 0.22f), new Vector3(12.5f, 14.3f, 16.4f), Quaternion.identity);
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.50f, 8.6f, 0.50f), 0.10f), new Vector3(9.4f, 16.2f, 14.8f), Quaternion.Euler(-16f, 0, 52f));
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(3.8f, 1.6f, 3.8f), 0.16f), new Vector3(6.2f, 17.4f, 13.0f), Quaternion.Euler(-22f, -15f, 28f));
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(5.2f, 0.85f, 5.2f), 0.14f), new Vector3(5.6f, 16.4f, 12.5f), Quaternion.Euler(-22f, -15f, 28f));
-        // Lamp top brass rotary switch knob (target for Creator's Hand!)
-        AddPart(brassParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.85f, 0.85f, 0.85f), 0.22f), new Vector3(6.3f, 18.4f, 13.1f), Quaternion.identity);
-        CreateMeshObject("GiantBrassDeskLamp", parent, SaveMesh(ProceduralGeometry.CombineMeshes(brassParts, "Mesh_GiantBrassLamp"), "Mesh_GiantBrassLamp"), matBrass, Vector3.zero, Quaternion.identity);
+        // Sculpted Colossal Vintage Brass Architect's Desk Lamp (1:1 hero replacement, base flush on top terracotta book at y = 5.07, centered at (10.8, 5.07, 16.8), leaning toward attic)
+        Mesh giantLampMesh = LoadHeroMeshFromBinary("Hero_GiantBrassLamp.lmesh", "Mesh_GiantBrassLamp");
+        CreateMeshObject("GiantBrassDeskLamp", parent, giantLampMesh, matBrass, new Vector3(10.22f, 5.07f, 16.32f), Quaternion.Euler(0f, 50.4f, 0f));
 
         // Soft-feathered Golden Lamp Cone + Warm Elliptical Light Pool Decal on the oak shelf around the Attic!
-        Mesh lampConeMesh = SaveMesh(ProceduralGeometry.CreateSunbeamShaft(3.6f, 15.0f, 22.0f, 22, "Mesh_GiantLampCone"), "Mesh_GiantLampCone");
-        GameObject coneObj = CreateMeshObject("GiantLampLightCone", parent, lampConeMesh, matLampGlow, new Vector3(5.6f, 16.4f, 12.5f), Quaternion.Euler(-24f, 0f, 26f));
+        Mesh lampConeMesh = SaveMesh(ProceduralGeometry.CreateSunbeamShaft(4.8f, 15.0f, 22.0f, 22, "Mesh_GiantLampCone"), "Mesh_GiantLampCone");
+        GameObject coneObj = CreateMeshObject("GiantLampLightCone", parent, lampConeMesh, matLampGlow, new Vector3(9.1f, 14.2f, 15.4f), Quaternion.Euler(30f, 50.4f, 0f));
         worldMgr.giantLampLightCone = coneObj;
         finaleChoreo.giantLampLightCone = coneObj;
 
@@ -1563,6 +1563,8 @@ public static class LimenSceneBuilder
         Texture2D texBasaltNormal  = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_SeaBasalt_Normal.png",   isNormalMap: true,  maxSize: 512);
         Texture2D texGraniteAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_Vig3Granite_Albedo.png", isNormalMap: false, maxSize: 512);
         Texture2D texGraniteNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_Vig3Granite_Normal.png", isNormalMap: true,  maxSize: 512);
+        Texture2D texLighthouseAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_Vig3Lighthouse_Albedo.png", isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texLighthouseNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_Vig3Lighthouse_Normal.png", isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
         Color seaMoonKey = new Color(0.82f, 0.90f, 1.12f, 1.0f);
         Color coastalMoonKey = new Color(0.84f, 0.90f, 1.08f, 1.0f);
 
@@ -1604,12 +1606,12 @@ public static class LimenSceneBuilder
             keyLightColor: seaMoonKey);
         Material matLighthouseMasonry = CreateTriTonePbrMat(
             "Mat_Vig3LighthouseMasonry", LimenPalette.LighthouseMasonry, LimenPalette.SeaSky,
-            texGraniteAlbedo, texGraniteNormal,
-            bumpScale: 1.15f, smoothness: 0.34f,
-            albedoGain: new Vector4(0.46f, 0.53f, 0.66f, 0.84f),
-            tileScale: new Vector4(0.24f, 0.24f, 0.0f, 0.72f),
+            texLighthouseAlbedo, texLighthouseNormal,
+            bumpScale: 0.90f, smoothness: 0.42f,
+            albedoGain: new Vector4(0.92f, 0.96f, 1.04f, 0.95f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.45f, 0.92f),
             stencilRef: 2, stencilComp: CompareFunction.Equal,
-            keyLightColor: coastalMoonKey);
+            usePbrMode: 2.0f, keyLightColor: coastalMoonKey);
         Material matVig3LanternGlass = CreateTriToneMat("Mat_Vig3LanternGlass", LimenPalette.SeaBasalt, LimenPalette.SeaSky, LimenPalette.LighthouseLanternAmber, 0.42f, 2, CompareFunction.Equal);
         Material matStars = CreateTranslucentMat("Mat_SeaStars", LimenPalette.SeaStarTint, LimenPalette.SeaStarTint, 1.1f, 0.35f, CullMode.Off, BlendMode.SrcAlpha, BlendMode.One, 2, CompareFunction.Equal);
         matStars.renderQueue = 2035;
@@ -1640,14 +1642,14 @@ public static class LimenSceneBuilder
 
         float[] gateXs = { -16f, 16f, -44f, 44f };
         float[] gateZs = { 48f, 48f, 92f, 92f };
-        float[] gateHs = { 18f, 18f, 28f, 28f };
+        float[] gateHs = { 28f, 28f, 28f, 28f };
         for (int g = 0; g < gateXs.Length; g++)
         {
             AddPart(basaltParts, ProceduralGeometry.CreateChamferedBox(new Vector3(3.2f, gateHs[g], 3.2f), 0.04f), new Vector3(gateXs[g], gateHs[g] * 0.5f - 0.18f, gateZs[g]), Quaternion.identity);
             AddPart(basaltParts, ProceduralGeometry.CreateChamferedBox(new Vector3(3.2f, gateHs[g], 3.2f), 0.04f), new Vector3(gateXs[g], -gateHs[g] * 0.5f - 0.18f, gateZs[g]), Quaternion.identity);
         }
-        AddPart(basaltParts, ProceduralGeometry.CreateChamferedBox(new Vector3(36f, 2.4f, 2.8f), 0.04f), new Vector3(0f, 17.5f, 48f), Quaternion.identity);
-        AddPart(basaltParts, ProceduralGeometry.CreateChamferedBox(new Vector3(36f, 2.4f, 2.8f), 0.04f), new Vector3(0f, -17.86f, 48f), Quaternion.identity);
+        AddPart(basaltParts, ProceduralGeometry.CreateChamferedBox(new Vector3(36f, 2.4f, 2.8f), 0.04f), new Vector3(0f, 27.5f, 48f), Quaternion.identity);
+        AddPart(basaltParts, ProceduralGeometry.CreateChamferedBox(new Vector3(36f, 2.4f, 2.8f), 0.04f), new Vector3(0f, -27.86f, 48f), Quaternion.identity);
 
         CreateMeshObject("SeaBasaltPierAndHorizon", seaRoot.transform, SaveMesh(ProceduralGeometry.CombineMeshes(basaltParts, "Mesh_SeaBasalt"), "Mesh_SeaBasalt"), matBasalt, Vector3.zero, Quaternion.identity);
 
@@ -1706,14 +1708,15 @@ public static class LimenSceneBuilder
         // ---- VIGNETTE 3: Coastal Spiral-Stone Lighthouse + Glowing Glass Cupola + 12s Sweeping Volumetric Beam + Constellation Arches (5 renderers <= 6) ----
         GameObject vig3Root = new GameObject("Vig3_TowerLamp_LighthouseArches");
         vig3Root.transform.SetParent(seaRoot.transform, false);
-        Mesh spiralTowerMesh = SaveMesh(ProceduralGeometry.CreateCoastalLighthouseSpiralTower("Mesh_Vig3LighthouseTower"), "Mesh_Vig3LighthouseTower");
-        GameObject beaconObj = CreateMeshObject("Vig3_LighthouseBeaconCore", vig3Root.transform, spiralTowerMesh, matLighthouseMasonry, new Vector3(0f, 0f, 48f), Quaternion.identity);
-        Mesh cupolaMesh = SaveMesh(ProceduralGeometry.CreateLighthouseLanternCupola("Mesh_Vig3LighthouseCupola", cupolaLocalY: 19.80f, waterY: -0.18f), "Mesh_Vig3LighthouseCupola");
-        GameObject cupolaObj = CreateMeshObject("Vig3_LighthouseGlassCupola", vig3Root.transform, cupolaMesh, matVig3LanternGlass, new Vector3(0f, 19.80f, 48f), Quaternion.identity);
+        Mesh spiralTowerMesh = LoadHeroMeshFromBinary("Hero_Vig3Lighthouse.lmesh", "Mesh_Vig3LighthouseTower");
+        GameObject beaconObj = CreateMeshObject("Vig3_LighthouseBeaconCore", vig3Root.transform, spiralTowerMesh, matLighthouseMasonry, new Vector3(0f, -0.5f, 58f), Quaternion.identity);
+        Mesh cupolaMesh = SaveMesh(ProceduralGeometry.CreateLighthouseLanternCupola("Mesh_Vig3LighthouseCupola", cupolaLocalY: 17.80f, waterY: -0.18f), "Mesh_Vig3LighthouseCupola");
+        GameObject cupolaObj = CreateMeshObject("Vig3_LighthouseGlassCupola", vig3Root.transform, cupolaMesh, matVig3LanternGlass, new Vector3(0f, 17.80f, 58f), Quaternion.identity);
+        cupolaObj.transform.localScale = new Vector3(0.001f, 0.001f, 0.001f); // Sculpted Hero_Vig3Lighthouse includes full lantern room & bronze cupola
         Mesh lighthouseBeamMesh = SaveMesh(ProceduralGeometry.CreateSunbeamShaft(1.25f, 8.8f, 54f, 20, "Mesh_Vig3LighthouseBeam"), "Mesh_Vig3LighthouseBeam");
-        GameObject sweepObj = CreateMeshObject("Vig3_LighthouseSweepBeam", vig3Root.transform, lighthouseBeamMesh, matVig3Beam, new Vector3(0f, 21.80f, 48f), Quaternion.Euler(0f, 36f, 0f) * Quaternion.Euler(68f, 0f, 0f));
+        GameObject sweepObj = CreateMeshObject("Vig3_LighthouseSweepBeam", vig3Root.transform, lighthouseBeamMesh, matVig3Beam, new Vector3(0f, 18.90f, 58f), Quaternion.Euler(0f, 36f, 0f) * Quaternion.Euler(76f, 0f, 0f));
         Mesh archNearMesh = SaveMesh(ProceduralGeometry.CreateConstellationArchSet(2, 14f, 10f, 6.2f, 4.8f, "Mesh_Vig3ArchNear"), "Mesh_Vig3ArchNear");
-        Mesh archFarMesh = SaveMesh(ProceduralGeometry.CreateConstellationArchSet(2, 34f, 12f, 11.0f, 7.6f, "Mesh_Vig3ArchFar"), "Mesh_Vig3ArchFar");
+        Mesh archFarMesh = SaveMesh(ProceduralGeometry.CreateConstellationArchSet(2, 30f, 10f, 11.0f, 7.6f, "Mesh_Vig3ArchFar"), "Mesh_Vig3ArchFar");
         GameObject archNearObj = CreateMeshObject("Vig3_ConstellationArchesNear", vig3Root.transform, archNearMesh, matSeaConstellationArch, Vector3.zero, Quaternion.identity);
         GameObject archFarObj = CreateMeshObject("Vig3_ConstellationArchesFar", vig3Root.transform, archFarMesh, matSeaConstellationArch, Vector3.zero, Quaternion.identity);
         vig3Root.SetActive(false);

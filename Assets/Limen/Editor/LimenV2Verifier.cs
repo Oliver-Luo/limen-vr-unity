@@ -623,13 +623,13 @@ public static class LimenV2Verifier
             failures.Add($"Expected at least {ExpectedStereoShaderCount} verified stereo shaders (including LighthouseBeam & Blackout), found {verified}.");
         }
 
-        if (PlayerSettings.bundleVersion != "5.0.0")
+        if (PlayerSettings.bundleVersion != "6.0.0")
         {
-            failures.Add($"Expected bundleVersion '5.0.0', got '{PlayerSettings.bundleVersion}'.");
+            failures.Add($"Expected bundleVersion '6.0.0', got '{PlayerSettings.bundleVersion}'.");
         }
-        if (PlayerSettings.Android.bundleVersionCode != 5)
+        if (PlayerSettings.Android.bundleVersionCode != 6)
         {
-            failures.Add($"Expected Android bundleVersionCode 5, got {PlayerSettings.Android.bundleVersionCode}.");
+            failures.Add($"Expected Android bundleVersionCode 6, got {PlayerSettings.Android.bundleVersionCode}.");
         }
         if (EditorUserBuildSettings.exportAsGoogleAndroidProject)
         {
@@ -1586,7 +1586,7 @@ public static class LimenV2Verifier
 
             var sb = new StringBuilder();
             sb.AppendLine("{");
-            sb.AppendLine("  \"version\": \"5.0.0\",");
+            sb.AppendLine("  \"version\": \"6.0.0\",");
             sb.AppendLine($"  \"targetDevice\": \"PICO Space Pro (SM8850P / Adreno 830 class, 90Hz = 11.1ms)\",");
             sb.AppendLine($"  \"verifiedSinglePassMultiviewShaders\": {verifiedShaders},");
             sb.AppendLine("  \"pipeline\": {");
@@ -1650,7 +1650,7 @@ public static class LimenV2Verifier
 
             var sb = new StringBuilder();
             sb.AppendLine("{");
-            sb.AppendLine($"  \"version\": \"5.0.0\",");
+            sb.AppendLine($"  \"version\": \"6.0.0\",");
             sb.AppendLine($"  \"passed\": {(failures.Count == 0 ? "true" : "false")},");
             sb.AppendLine($"  \"peakActiveRenderers\": {peakRenderers},");
             sb.AppendLine($"  \"rendererBudget\": {MaxActiveRenderersBudget},");
