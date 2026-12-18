@@ -11,6 +11,14 @@ inline half LimenIGN(float2 screenPosPx)
     return (half)((ign - 0.5) * (2.0 / 255.0));
 }
 
+// Subtle HDR-off filmic S-curve blend (deepens shadow grounding & softens highlight rolloff without clipping)
+inline half3 LimenFilmicCurve(half3 x)
+{
+    half3 c = saturate(x);
+    half3 s = c * c * (3.0h - 2.0h * c);
+    return lerp(c, s, 0.18h);
+}
+
 // Exact shared 3-stop sky + horizon glow + soft sun/moon disc function
 // Used identically by LIMEN_SkyFog and world fog so distant geometry melts invisibly into the sky.
 inline half3 LimenEvalSky(
@@ -110,11 +118,13 @@ inline half3 LimenEvalPbrLighting(
     half specFill = min((a2 / max(3.14159h * denomFill * denomFill, 0.001h)) * fresnel * ndotlFill * 0.24h, 0.18h);
 
     half skySheen = fresnel * smoothness * hemiT * 0.16h;
-    half3 specular = (keyCol * specKey + fillCol * specFill + half3(0.78h, 0.82h, 0.92h) * skySheen) * specBoost;
+    half rimMask = fresnel * (0.28h + 0.72h * smoothness);
+    half3 bounceRim = (keyCol * (diffKey * 0.13h) + half3(0.46h, 0.58h, 0.82h) * (diffFill * 0.12h)) * rimMask;
+    half3 specular = (keyCol * specKey + fillCol * specFill + half3(0.78h, 0.82h, 0.92h) * skySheen + bounceRim) * specBoost;
 
-    half aoEff = lerp(1.0h, ao, 0.65h);
+    half aoEff = lerp(1.0h, ao, 0.68h);
     half heightMult = lerp(1.0h - heightStrength * 0.35h, 1.0h, heightT);
-    return min(diffuse * (aoEff * heightMult) + specular * aoEff, half3(0.92h, 0.90h, 0.86h));
+    return LimenFilmicCurve(min(diffuse * (aoEff * heightMult) + specular * aoEff, half3(0.92h, 0.90h, 0.86h)));
 }
 
 inline half3 LimenEvalPbrTwilightLighting(
@@ -193,11 +203,12 @@ inline half3 LimenEvalHeroPbrLighting(
 
     half3 envTint = lerp(half3(0.76h, 0.80h, 0.90h), saturate(albedoLinear * 1.50h + 0.18h), metalMask);
     half3 skySheen = fresnel * smoothness * (0.35h + 0.65h * hemiT) * 0.18h * envTint;
-    half3 specular = (keyCol * (fresnel * dKey) + fillCol * (fresnel * dFill) + skySheen) * specBoost;
+    half3 heroBounceRim = (keyCol * (diffKey * 0.11h) + half3(0.48h, 0.60h, 0.84h) * (diffFill * 0.11h)) * fresnel * (0.30h + 0.70h * smoothness);
+    half3 specular = (keyCol * (fresnel * dKey) + fillCol * (fresnel * dFill) + skySheen + heroBounceRim) * specBoost;
 
-    half aoEff = lerp(1.0h, ao, 0.55h);
+    half aoEff = lerp(1.0h, ao, 0.58h);
     half heightMult = lerp(1.0h - heightStrength * 0.20h, 1.0h, heightT);
-    return min(diffuse * (aoEff * heightMult) + specular * aoEff, half3(0.93h, 0.90h, 0.86h));
+    return LimenFilmicCurve(min(diffuse * (aoEff * heightMult) + specular * aoEff, half3(0.93h, 0.90h, 0.86h)));
 }
 
 #endif // LIMEN_COMMON_INCLUDED

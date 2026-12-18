@@ -570,9 +570,9 @@ public static class LimenSceneBuilder
         Material matPlaster = CreateTriTonePbrMat(
             "Mat_AtticPlaster", LimenPalette.AtticPlaster, LimenPalette.AtticFinaleSky,
             texPlasterAlbedo, texPlasterNormal,
-            bumpScale: 0.72f, smoothness: 0.12f,
+            bumpScale: 0.90f, smoothness: 0.28f,
             albedoGain: new Vector4(1.48f, 1.44f, 1.41f, 0.90f),
-            tileScale: new Vector4(0.36f, 0.36f, 0.0f, 0.65f),
+            tileScale: new Vector4(0.36f, 0.36f, 0.0f, 0.78f),
             atticLocalLights: 1.0f);
         Material matRug = CreateTriTonePbrMat(
             "Mat_AtticRug", LimenPalette.AtticRug, LimenPalette.AtticFinaleSky,
@@ -591,16 +591,16 @@ public static class LimenSceneBuilder
         Material matFloor = CreateTriTonePbrMat(
             "Mat_AtticFloor", LimenPalette.AtticFloor, LimenPalette.AtticFinaleSky,
             texFloorAlbedo, texFloorNormal,
-            bumpScale: 1.05f, smoothness: 0.28f,
+            bumpScale: 1.15f, smoothness: 0.44f,
             albedoGain: new Vector4(1.55f, 1.50f, 1.44f, 0.90f),
-            tileScale: new Vector4(0.365f, 0.365f, 1.0f, 1.00f),
+            tileScale: new Vector4(0.365f, 0.365f, 1.0f, 1.08f),
             atticLocalLights: 1.0f);
         Material matPortalDoor = CreateTriTonePbrMat(
             "Mat_PortalDoorWood", LimenPalette.PlaqueWalnut, LimenPalette.AtticFinaleSky,
             texDoorAlbedo, texDoorNormal,
-            bumpScale: 1.10f, smoothness: 0.35f,
+            bumpScale: 1.20f, smoothness: 0.50f,
             albedoGain: new Vector4(1.85f, 1.80f, 1.72f, 1.05f),
-            tileScale: new Vector4(0.52f, 0.52f, 0.0f, 1.15f),
+            tileScale: new Vector4(0.52f, 0.52f, 0.0f, 1.22f),
             atticLocalLights: 1.0f);
         Material matAccent = CreateTriToneMat("Mat_AtticAmberAccent", LimenPalette.AtticCedar, LimenPalette.AtticFinaleSky, LimenPalette.WarmAmberSafe, 0.52f, atticLocalLights: 1.0f);
         Material matBrass = CreateTriTonePbrMat(
@@ -670,8 +670,13 @@ public static class LimenSceneBuilder
         Material matDust = CreateTranslucentMat("Mat_AtticDustMotes", LimenPalette.DustMoteColor, new Color(0.94f, 0.87f, 0.72f, 0.85f), 1.5f, 0.40f, CullMode.Off, BlendMode.SrcAlpha, BlendMode.One);
         Material matShadow = CreateTranslucentMat("Mat_AtticContactShadow", new Color(0.14f, 0.17f, 0.24f, 0.85f), Color.clear, 2f, 0f, CullMode.Back, BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha);
 
-        // Desaturated (-25% sat) + warm-haze Colossal 1:20 Bookshelf Finale Materials (3 sculpted PBR book-stack heroes!)
-        Material matGiantOak = CreateTriToneMat("Mat_GiantShelfOak", LimenPalette.GiantShelfOak, LimenPalette.GiantBackdropFog, Color.black, 0f);
+        // Desaturated (-25% sat) + warm-haze Colossal 1:20 Bookshelf Finale Materials (PBR oak desk + 3 sculpted PBR book-stack heroes!)
+        Material matGiantOak = CreateTriTonePbrMat(
+            "Mat_GiantShelfOak", LimenPalette.GiantShelfOak, LimenPalette.GiantBackdropFog,
+            texFloorAlbedo, texFloorNormal,
+            bumpScale: 0.78f, smoothness: 0.38f,
+            albedoGain: new Vector4(1.58f, 1.50f, 1.38f, 0.92f),
+            tileScale: new Vector4(0.045f, 0.045f, 1.0f, 0.88f));
         Material matBookTeal = CreateTriTonePbrMat(
             "Mat_GiantBooksLeft", LimenPalette.GiantBookOchre, LimenPalette.GiantBackdropFog,
             texBooksLeftAlbedo, texBooksLeftNormal,
@@ -703,11 +708,27 @@ public static class LimenSceneBuilder
             tileScale: new Vector4(1.0f, 1.0f, 1.50f, 0.96f),
             emission: LimenPalette.SoftBrass, emissionStrength: 0.16f,
             usePbrMode: 2.0f);
-        Material matPencilBody = CreateTriToneMat("Mat_GiantPencilBody", LimenPalette.GiantPencilBody, LimenPalette.GiantBackdropFog, Color.black, 0f);
-        Material matPencilWood = CreateTriToneMat("Mat_GiantPencilWood", LimenPalette.GiantPencilWood, LimenPalette.GiantBackdropFog, Color.black, 0f);
+        Material matPencilBody = CreateTriTonePbrMat(
+            "Mat_GiantPencilBody", LimenPalette.GiantPencilBody, LimenPalette.GiantBackdropFog,
+            texFloorAlbedo, texFloorNormal,
+            bumpScale: 0.38f, smoothness: 0.56f,
+            albedoGain: new Vector4(1.88f, 1.54f, 0.74f, 0.94f),
+            tileScale: new Vector4(0.18f, 0.18f, 0.0f, 1.05f));
+        Material matPencilWood = CreateTriTonePbrMat(
+            "Mat_GiantPencilWood", LimenPalette.GiantPencilWood, LimenPalette.GiantBackdropFog,
+            texFloorAlbedo, texFloorNormal,
+            bumpScale: 0.62f, smoothness: 0.24f,
+            albedoGain: new Vector4(1.78f, 1.56f, 1.24f, 0.92f),
+            tileScale: new Vector4(0.28f, 0.28f, 0.0f, 0.78f));
 
         Texture2D rulerTex = SavePngTexture(ProceduralGeometry.CreateGiantRulerTexture(), "Tex_GiantRuler");
-        Material matRuler = CreateStickyNoteMat("Mat_GiantWoodenRuler", rulerTex, LimenPalette.GiantBackdropFog, 0, CompareFunction.Always, useTopFaceUV: true);
+        Material matRuler = CreateTriTonePbrMat(
+            "Mat_GiantWoodenRuler", LimenPalette.GiantPencilWood, LimenPalette.GiantBackdropFog,
+            rulerTex, texFloorNormal,
+            bumpScale: 0.42f, smoothness: 0.54f,
+            albedoGain: new Vector4(1.06f, 1.02f, 0.96f, 0.96f),
+            tileScale: new Vector4(1.0f, 1.0f, 0.0f, 0.96f),
+            usePbrMode: 2.0f);
 
         // Soft feathered desk lamp cone (_SoftEdgePower=1.9 -> zero hard polygon edge!) + warm elliptical floor light pool
         Material matLampGlow = CreateTranslucentMat("Mat_GiantLampGlow", new Color(0.95f, 0.84f, 0.58f, 0.18f), new Color(0.96f, 0.86f, 0.62f, 0.50f), 1.6f, 0.30f, CullMode.Off, BlendMode.SrcAlpha, BlendMode.One, softEdgePower: 1.90f);
@@ -2143,6 +2164,11 @@ public static class LimenSceneBuilder
         {
             importer.textureType = TextureImporterType.Default;
             importer.sRGBTexture = true;
+            if (assetName == "Tex_GiantRuler")
+            {
+                importer.alphaSource = TextureImporterAlphaSource.FromInput;
+                importer.alphaIsTransparency = false;
+            }
             importer.mipmapEnabled = true;
             importer.anisoLevel = 4;
             importer.filterMode = FilterMode.Bilinear;

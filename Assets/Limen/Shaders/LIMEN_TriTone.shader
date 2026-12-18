@@ -257,7 +257,8 @@ Shader "Limen/TriTone"
                     half4 albY = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvY);
                     half4 albZ = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvZ);
                     half4 albMix = albX * (half)w.x + albY * (half)w.y + albZ * (half)w.z;
-                    half3 albedo = albMix.rgb * (half3)_AlbedoGain.rgb;
+                    half microVar = (half)(sin(i.positionWS.x * 2.7 + i.positionWS.z * 2.1) * cos(i.positionWS.y * 3.1 - i.positionWS.x * 1.9));
+                    half3 albedo = albMix.rgb * (half3)_AlbedoGain.rgb * (1.0h + microVar * 0.038h);
                     half localSmooth = clamp(_Smoothness * albMix.a, 0.02h, 0.85h);
 
                     float3 tnX = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvX), _BumpScale);
@@ -314,10 +315,16 @@ Shader "Limen/TriTone"
                     half localLightWeight = _AtticLocalLights * saturate(1.0h - _LimenAtticFinaleFade);
                     if (localLightWeight > 0.005h)
                     {
-                        // Subtle floor-junction grounding gradient along vertical wall/furniture bases (0..0.24m)
+                        // Architectural contact AO along floor-wall seams (0..0.28m), ceiling-rafter eaves (2.82..3.32m), and Attic wall corners
                         half verticalMask = saturate(1.0h - abs((half)nLightWS.y) * 2.0h);
-                        half floorBaseAo = lerp(0.84h, 1.0h, saturate((half)(i.positionWS.y / 0.24)));
-                        baseCol *= lerp(1.0h, floorBaseAo, verticalMask * localLightWeight);
+                        half floorBaseAo = lerp(0.78h, 1.0h, saturate((half)(i.positionWS.y / 0.28)));
+                        half ceilMask = saturate(1.0h - max((half)nLightWS.y, 0.0h) * 1.6h);
+                        half ceilBaseAo = lerp(1.0h, 0.82h, smoothstep(2.82h, 3.32h, (half)i.positionWS.y));
+                        half cornerX = smoothstep(2.15h, 2.85h, (half)abs(i.positionWS.x));
+                        half cornerZ = smoothstep(1.85h, 2.55h, (half)abs(i.positionWS.z));
+                        half cornerAo = lerp(1.0h, 0.88h, cornerX * cornerZ);
+                        half archAo = lerp(1.0h, floorBaseAo, verticalMask) * lerp(1.0h, ceilBaseAo, ceilMask) * cornerAo;
+                        baseCol *= lerp(1.0h, archAo, localLightWeight);
 
                         half3 localLight = half3(0.0h, 0.0h, 0.0h);
 

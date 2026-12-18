@@ -24,18 +24,18 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 0d24c0c8959a248c2a2bd2ea0992a1ff, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: ffea5fdd945004c6fbd60d918401b3f8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AOStrength: 1
     - _AtticLocalLights: 0
-    - _BumpScale: 1
+    - _BumpScale: 0.78
     - _EmissionStrength: 0
     - _FogDensity: 0.0155
     - _FogStart: 9.5
@@ -43,25 +43,25 @@ Material:
     - _HeightMax: 28
     - _HeightMin: -4
     - _HorizonGlow: 0.8
-    - _Smoothness: 0.25
+    - _Smoothness: 0.38
     - _StencilComp: 8
     - _StencilRef: 0
     - _SunSize: 0.008
-    - _UsePbrTex: 0
+    - _UsePbrTex: 1
     m_Colors:
-    - _AlbedoGain: {r: 1.6, g: 1.55, b: 1.5, a: 0.92}
+    - _AlbedoGain: {r: 1.58, g: 1.5, b: 1.38, a: 0.92}
     - _BottomTint: {r: 0.2627451, g: 0.2784314, b: 0.32156864, a: 1}
     - _DarkSideColor: {r: 0.3019608, g: 0.31764707, b: 0.36078432, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GroundFogColor: {r: 0.3647059, g: 0.32156864, b: 0.3764706, a: 1}
     - _HorizonColor: {r: 0.7764706, g: 0.6039216, b: 0.4627451, a: 1}
-    - _KeyLightColor: {r: 1.18, g: 1.02, b: 0.8399999, a: 1}
+    - _KeyLightColor: {r: 1.18, g: 1.02, b: 0.84, a: 1}
     - _LightDir: {r: 0.5486301, g: 0.6783063, b: -0.48877954, a: 0}
     - _LitSideColor: {r: 0.52156866, g: 0.42745098, b: 0.34901962, a: 1}
     - _MidSkyColor: {r: 0.25882354, g: 0.28627452, b: 0.4117647, a: 1}
     - _SunColor: {r: 0.9490196, g: 0.7882353, b: 0.5411765, a: 1}
     - _SunDir: {r: 0.45215285, g: 0.3416266, b: 0.823923, a: 0}
-    - _TexTileScale: {r: 0.365, g: 0.365, b: 0, a: 1}
+    - _TexTileScale: {r: 0.045, g: 0.045, b: 1, a: 0.88}
     - _TopColor: {r: 0.61960787, g: 0.50980395, b: 0.41568628, a: 1}
     - _ZenithColor: {r: 0.13333334, g: 0.16470589, b: 0.27450982, a: 1}
   m_BuildTextureStacks: []

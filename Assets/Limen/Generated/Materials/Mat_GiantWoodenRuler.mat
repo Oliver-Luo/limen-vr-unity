@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_GiantWoodenRuler
-  m_Shader: {fileID: 4800000, guid: 19f4df4b087db46e3832126088de71f1, type: 3}
+  m_Shader: {fileID: 4800000, guid: f99cf8e273ff243c4a53aa23465eb6a9, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -23,28 +23,46 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _MainTex:
+    - _BaseMap:
         m_Texture: {fileID: 2800000, guid: a17d486289b5344a08f411ab52895f8d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: ffea5fdd945004c6fbd60d918401b3f8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AOStrength: 1
+    - _AtticLocalLights: 0
+    - _BumpScale: 0.42
+    - _EmissionStrength: 0
     - _FogDensity: 0.0155
     - _FogStart: 9.5
+    - _HeightGradientStrength: 0.16
+    - _HeightMax: 4
+    - _HeightMin: -1
     - _HorizonGlow: 0.8
+    - _Smoothness: 0.54
     - _StencilComp: 8
     - _StencilRef: 0
     - _SunSize: 0.008
-    - _UseTopFaceUV: 1
+    - _UsePbrTex: 2
     m_Colors:
-    - _EdgeColor: {r: 0.65882355, g: 0.59607846, b: 0.4862745, a: 1}
+    - _AlbedoGain: {r: 1.06, g: 1.02, b: 0.96, a: 0.96}
+    - _BottomTint: {r: 0.3647059, g: 0.34117648, b: 0.31764707, a: 1}
+    - _DarkSideColor: {r: 0.41960785, g: 0.39215687, b: 0.36078432, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GroundFogColor: {r: 0.3647059, g: 0.32156864, b: 0.3764706, a: 1}
     - _HorizonColor: {r: 0.7764706, g: 0.6039216, b: 0.4627451, a: 1}
-    - _LightDir: {r: -0.4, g: 0.7, b: -0.58, a: 0}
+    - _KeyLightColor: {r: 1.18, g: 1.02, b: 0.84, a: 1}
+    - _LightDir: {r: 0.5486301, g: 0.6783063, b: -0.48877954, a: 0}
+    - _LitSideColor: {r: 0.7490196, g: 0.6627451, b: 0.54509807, a: 1}
     - _MidSkyColor: {r: 0.25882354, g: 0.28627452, b: 0.4117647, a: 1}
     - _SunColor: {r: 0.9490196, g: 0.7882353, b: 0.5411765, a: 1}
     - _SunDir: {r: 0.45215285, g: 0.3416266, b: 0.823923, a: 0}
-    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _TexTileScale: {r: 1, g: 1, b: 0, a: 0.96}
+    - _TopColor: {r: 0.81960785, g: 0.7490196, b: 0.63529414, a: 1}
     - _ZenithColor: {r: 0.13333334, g: 0.16470589, b: 0.27450982, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -35,7 +35,7 @@ Material:
     m_Floats:
     - _AOStrength: 1
     - _AtticLocalLights: 1
-    - _BumpScale: 1.1
+    - _BumpScale: 1.2
     - _EmissionStrength: 0
     - _FogDensity: 0.0044
     - _FogStart: 26
@@ -43,7 +43,7 @@ Material:
     - _HeightMax: 3.2
     - _HeightMin: 0
     - _HorizonGlow: 0.84
-    - _Smoothness: 0.35
+    - _Smoothness: 0.5
     - _StencilComp: 8
     - _StencilRef: 0
     - _SunSize: 0.008
@@ -61,7 +61,7 @@ Material:
     - _MidSkyColor: {r: 0.19215687, g: 0.22745098, b: 0.36078432, a: 1}
     - _SunColor: {r: 0.9490196, g: 0.7882353, b: 0.5411765, a: 1}
     - _SunDir: {r: 0.45215285, g: 0.3416266, b: 0.823923, a: 0}
-    - _TexTileScale: {r: 0.52, g: 0.52, b: 0, a: 1.15}
+    - _TexTileScale: {r: 0.52, g: 0.52, b: 0, a: 1.22}
     - _TopColor: {r: 0.36862746, g: 0.2627451, b: 0.19215687, a: 1}
     - _ZenithColor: {r: 0.09803922, g: 0.12941177, b: 0.22745098, a: 1}
   m_BuildTextureStacks: []

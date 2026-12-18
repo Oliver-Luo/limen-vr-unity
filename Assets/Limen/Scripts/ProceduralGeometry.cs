@@ -985,15 +985,20 @@ namespace Limen
             mb.AddChamferedBox(new Vector3(0f, innerHeight + frameThick * 0.5f, 0f), new Vector3(outerW, frameThick, frameDepth * 1.08f), 0.035f, 0.76f, 0.88f);
             mb.AddChamferedBox(new Vector3(0f, 0.022f, 0f), new Vector3(outerW + 0.08f, 0.044f, frameDepth * 1.28f), 0.04f, 0.60f, 0.86f);
 
-            // Two-tier recessed inner door reveals with darker vertex-color shadow groove (preserves exact inner aperture!)
+            // Two-tier recessed inner door reveals + stepped front architrave bevel & shadow groove (preserves exact inner aperture!)
             float stripT = frameThick * 0.24f;
-            mb.AddChamferedBox(new Vector3(-(innerWidth * 0.5f - stripT * 0.2f), innerHeight * 0.5f, -frameDepth * 0.36f), new Vector3(stripT, innerHeight, frameDepth * 0.28f), 0.04f, 0.54f, 0.72f, 0.80f);
-            mb.AddChamferedBox(new Vector3(innerWidth * 0.5f - stripT * 0.2f, innerHeight * 0.5f, -frameDepth * 0.36f), new Vector3(stripT, innerHeight, frameDepth * 0.28f), 0.04f, 0.54f, 0.72f, 0.80f);
-            // Deep recessed inner shadow channel (tier 2)
-            float grooveT = frameThick * 0.14f;
-            mb.AddChamferedBox(new Vector3(-(innerWidth * 0.5f + grooveT * 0.12f), innerHeight * 0.5f, -frameDepth * 0.10f), new Vector3(grooveT, innerHeight, frameDepth * 0.22f), 0.05f, 0.42f, 0.54f, 0.58f);
-            mb.AddChamferedBox(new Vector3(innerWidth * 0.5f + grooveT * 0.12f, innerHeight * 0.5f, -frameDepth * 0.10f), new Vector3(grooveT, innerHeight, frameDepth * 0.22f), 0.05f, 0.42f, 0.54f, 0.58f);
-            mb.AddChamferedBox(new Vector3(0f, innerHeight + grooveT * 0.12f, -frameDepth * 0.10f), new Vector3(innerWidth + grooveT * 0.5f, grooveT, frameDepth * 0.22f), 0.05f, 0.42f, 0.54f, 0.58f);
+            mb.AddChamferedBox(new Vector3(-(innerWidth * 0.5f - stripT * 0.2f), innerHeight * 0.5f, -frameDepth * 0.36f), new Vector3(stripT, innerHeight, frameDepth * 0.28f), 0.04f, 0.50f, 0.70f, 0.78f);
+            mb.AddChamferedBox(new Vector3(innerWidth * 0.5f - stripT * 0.2f, innerHeight * 0.5f, -frameDepth * 0.36f), new Vector3(stripT, innerHeight, frameDepth * 0.28f), 0.04f, 0.50f, 0.70f, 0.78f);
+            // Deep recessed inner shadow channel (tier 2) + crisp threshold step recess
+            float grooveT = frameThick * 0.16f;
+            mb.AddChamferedBox(new Vector3(-(innerWidth * 0.5f + grooveT * 0.12f), innerHeight * 0.5f, -frameDepth * 0.08f), new Vector3(grooveT, innerHeight, frameDepth * 0.30f), 0.05f, 0.36f, 0.48f, 0.54f);
+            mb.AddChamferedBox(new Vector3(innerWidth * 0.5f + grooveT * 0.12f, innerHeight * 0.5f, -frameDepth * 0.08f), new Vector3(grooveT, innerHeight, frameDepth * 0.30f), 0.05f, 0.36f, 0.48f, 0.54f);
+            mb.AddChamferedBox(new Vector3(0f, innerHeight + grooveT * 0.12f, -frameDepth * 0.08f), new Vector3(innerWidth + grooveT * 0.5f, grooveT, frameDepth * 0.30f), 0.05f, 0.36f, 0.48f, 0.54f);
+            // Front stepped outer architrave molding for crisp architectural depth from Attic view
+            float archT = frameThick * 0.42f;
+            mb.AddChamferedBox(new Vector3(-(innerWidth * 0.5f + frameThick * 0.78f), outerH * 0.5f, -frameDepth * 0.46f), new Vector3(archT, outerH + 0.02f, frameDepth * 0.18f), 0.06f, 0.64f, 0.86f);
+            mb.AddChamferedBox(new Vector3(innerWidth * 0.5f + frameThick * 0.78f, outerH * 0.5f, -frameDepth * 0.46f), new Vector3(archT, outerH + 0.02f, frameDepth * 0.18f), 0.06f, 0.64f, 0.86f);
+            mb.AddChamferedBox(new Vector3(0f, innerHeight + frameThick * 0.78f, -frameDepth * 0.46f), new Vector3(outerW + archT * 0.6f, archT, frameDepth * 0.20f), 0.06f, 0.78f, 0.90f);
 
             if (styleVariant == 1)
             {
@@ -2259,17 +2264,25 @@ namespace Limen
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, true);
             Color[] px = new Color[w * h];
 
-            Color woodLight = LimenPalette.Hex("#CFC1A6");
-            Color woodDark = LimenPalette.Hex("#BFB094");
-            Color ink = LimenPalette.Hex("#363330");
-            Color accentInk = LimenPalette.Hex("#8A4E3B");
+            Color woodLight = LimenPalette.Hex("#D4C4A4");
+            Color woodDark = LimenPalette.Hex("#B8A482");
+            Color ink = LimenPalette.Hex("#2F2B27");
+            ink.a = 0.20f;
+            Color accentInk = LimenPalette.Hex("#8A4834");
+            accentInk.a = 0.24f;
 
             for (int y = 0; y < h; y++)
             {
-                float grain = Mathf.Sin(y * 0.42f) * 0.5f + 0.5f;
-                Color rowCol = Color.Lerp(woodDark, woodLight, grain * 0.45f + 0.35f);
+                float vNorm = (float)y / h;
+                float bevelShade = Mathf.Lerp(0.84f, 1.0f, Mathf.SmoothStep(0f, 0.14f, Mathf.Min(vNorm, 1f - vNorm)));
                 for (int x = 0; x < w; x++)
                 {
+                    float g1 = Mathf.Sin(y * 0.42f + Mathf.Sin(x * 0.025f) * 1.8f) * 0.5f + 0.5f;
+                    float g2 = Mathf.Sin(y * 1.35f + x * 0.04f) * 0.5f + 0.5f;
+                    float grain = g1 * 0.65f + g2 * 0.35f;
+                    Color rowCol = Color.Lerp(woodDark, woodLight, grain * 0.68f + 0.22f) * bevelShade;
+                    // Smoothness in Alpha (varnished boxwood sheen 0.72..0.88, softer along beveled edges)
+                    rowCol.a = Mathf.Clamp01((0.72f + grain * 0.16f) * bevelShade);
                     px[y * w + x] = rowCol;
                 }
             }
