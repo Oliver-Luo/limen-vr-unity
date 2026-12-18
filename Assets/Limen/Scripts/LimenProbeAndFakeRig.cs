@@ -166,7 +166,7 @@ namespace Limen
             string mode = ReadLaunchMode();
 
             Emit("LIMEN_BOOT",
-                $"\"mode\":\"{EscapeJson(mode)}\",\"pkg\":\"{EscapeJson(Application.identifier)}\",\"unity\":\"{EscapeJson(Application.unityVersion)}\",\"version\":\"5.0.0\"");
+                $"\"mode\":\"{EscapeJson(mode)}\",\"pkg\":\"{EscapeJson(Application.identifier)}\",\"unity\":\"{EscapeJson(Application.unityVersion)}\",\"version\":\"{EscapeJson(Application.version)}\"");
 
             Emit("GATE3_STEREO_READY",
                 string.Format(CultureInfo.InvariantCulture,

@@ -364,8 +364,8 @@ public static class LimenSceneBuilder
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
         EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
 
-        ConfigureUrpAsset("Assets/Settings/Mobile_RPAsset.asset", renderScale: 1.0f);
-        ConfigureUrpAsset("Assets/Settings/PC_RPAsset.asset", renderScale: 1.0f);
+        ConfigureUrpAsset("Assets/Settings/Mobile_RPAsset.asset", renderScale: 0.80f, msaa: 2);
+        ConfigureUrpAsset("Assets/Settings/PC_RPAsset.asset", renderScale: 1.0f, msaa: 4);
         ConfigureRendererAsset("Assets/Settings/Mobile_Renderer.asset");
         ConfigureRendererAsset("Assets/Settings/PC_Renderer.asset");
         ConfigureAppIcon();
@@ -447,12 +447,12 @@ public static class LimenSceneBuilder
         PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, icons);
     }
 
-    private static void ConfigureUrpAsset(string assetPath, float renderScale)
+    private static void ConfigureUrpAsset(string assetPath, float renderScale, int msaa = 4)
     {
         var urp = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(assetPath);
         if (urp == null) return;
         urp.supportsHDR = false;
-        urp.msaaSampleCount = 4;
+        urp.msaaSampleCount = msaa;
         urp.renderScale = renderScale;
         urp.supportsCameraDepthTexture = false;
         urp.supportsCameraOpaqueTexture = false;
@@ -461,7 +461,7 @@ public static class LimenSceneBuilder
         var hdrProp = so.FindProperty("m_SupportsHDR");
         if (hdrProp != null) hdrProp.boolValue = false;
         var msaaProp = so.FindProperty("m_MSAA");
-        if (msaaProp != null) msaaProp.intValue = 4;
+        if (msaaProp != null) msaaProp.intValue = msaa;
         var mainShadowProp = so.FindProperty("m_MainLightShadowsSupported");
         if (mainShadowProp != null) mainShadowProp.boolValue = false;
         var anyShadowProp = so.FindProperty("m_AnyShadowsSupported");
@@ -490,7 +490,7 @@ public static class LimenSceneBuilder
             return;
         }
         if (urp.supportsHDR) failures.Add($"HDR MUST be disabled in {assetPath}!");
-        if (urp.msaaSampleCount != 4) failures.Add($"MSAA must be 4x in {assetPath}, got {urp.msaaSampleCount}x");
+        if (urp.msaaSampleCount != 2 && urp.msaaSampleCount != 4) failures.Add($"MSAA must be 2x or 4x in {assetPath}, got {urp.msaaSampleCount}x");
     }
 
     private static string ResolveOutputPath()

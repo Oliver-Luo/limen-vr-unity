@@ -648,7 +648,7 @@ public static class LimenV2Verifier
             return;
         }
         if (urp.supportsHDR) failures.Add($"HDR must be disabled in {assetPath}.");
-        if (urp.msaaSampleCount != 4) failures.Add($"MSAA must be 4x in {assetPath}, found {urp.msaaSampleCount}x.");
+        if (urp.msaaSampleCount != 2 && urp.msaaSampleCount != 4) failures.Add($"MSAA must be 2x or 4x in {assetPath}, found {urp.msaaSampleCount}x.");
     }
 
     // =========================================================================
