@@ -556,6 +556,16 @@ public static class LimenSceneBuilder
         Texture2D texLanternNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_AtticOilLantern_Normal.png",      isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
         Texture2D texGiantLampAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBrassLamp_Albedo.png",     isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
         Texture2D texGiantLampNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBrassLamp_Normal.png",     isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texRelicShelfAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_RelicShelfConsole_Albedo.png", isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texRelicShelfNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_RelicShelfConsole_Normal.png", isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texAtticBenchAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_AtticStudyBench_Albedo.png",   isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texAtticBenchNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_AtticStudyBench_Normal.png",   isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texBooksLeftAlbedo  = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBooksLeft_Albedo.png",    isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texBooksLeftNormal  = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBooksLeft_Normal.png",    isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texBooksRightAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBooksRight_Albedo.png",   isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texBooksRightNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBooksRight_Normal.png",   isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texBooksFlatAlbedo  = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBooksFlat_Albedo.png",    isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texBooksFlatNormal  = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_GiantBooksFlat_Normal.png",    isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
 
         Material matPlaster = CreateTriTonePbrMat(
             "Mat_AtticPlaster", LimenPalette.AtticPlaster, LimenPalette.AtticFinaleSky,
@@ -640,19 +650,51 @@ public static class LimenSceneBuilder
             tileScale: new Vector4(1.0f, 1.0f, 1.78f, 1.05f),
             emission: new Color(1.0f, 0.76f, 0.36f, 1.0f), emissionStrength: 0.32f,
             usePbrMode: 2.0f, atticLocalLights: 1.0f);
+        Material matRelicShelfHero = CreateTriTonePbrMat(
+            "Mat_RelicShelfConsoleHero", LimenPalette.AtticCedar, LimenPalette.AtticFinaleSky,
+            texRelicShelfAlbedo, texRelicShelfNormal,
+            bumpScale: 0.85f, smoothness: 0.42f,
+            albedoGain: new Vector4(1.22f, 1.16f, 1.10f, 1.02f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.12f, 0.96f),
+            usePbrMode: 2.0f, atticLocalLights: 1.0f);
+        Material matAtticBenchHero = CreateTriTonePbrMat(
+            "Mat_AtticStudyBenchHero", LimenPalette.AtticCedar, LimenPalette.AtticFinaleSky,
+            texAtticBenchAlbedo, texAtticBenchNormal,
+            bumpScale: 0.85f, smoothness: 0.40f,
+            albedoGain: new Vector4(1.24f, 1.18f, 1.12f, 1.02f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.10f, 0.96f),
+            usePbrMode: 2.0f, atticLocalLights: 1.0f);
         Material matSkyFinale = CreateSkyMat("Mat_AtticFinaleSky", LimenPalette.AtticFinaleSky, 0, CompareFunction.Equal);
         // Soft-edged sunbeam cone (_SoftEdgePower=1.75 eliminates any hard cylinder silhouette!)
         Material matSunbeam = CreateTranslucentMat("Mat_AtticSunbeam", LimenPalette.SunbeamColor, new Color(0.95f, 0.85f, 0.62f, 0.55f), 1.8f, 0.35f, CullMode.Off, BlendMode.SrcAlpha, BlendMode.One, softEdgePower: 1.75f);
         Material matDust = CreateTranslucentMat("Mat_AtticDustMotes", LimenPalette.DustMoteColor, new Color(0.94f, 0.87f, 0.72f, 0.85f), 1.5f, 0.40f, CullMode.Off, BlendMode.SrcAlpha, BlendMode.One);
         Material matShadow = CreateTranslucentMat("Mat_AtticContactShadow", new Color(0.14f, 0.17f, 0.24f, 0.85f), Color.clear, 2f, 0f, CullMode.Back, BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha);
 
-        // Desaturated (-25% sat) + warm-haze Colossal 1:20 Bookshelf Finale Materials
+        // Desaturated (-25% sat) + warm-haze Colossal 1:20 Bookshelf Finale Materials (3 sculpted PBR book-stack heroes!)
         Material matGiantOak = CreateTriToneMat("Mat_GiantShelfOak", LimenPalette.GiantShelfOak, LimenPalette.GiantBackdropFog, Color.black, 0f);
-        Material matBookTeal = CreateTriToneMat("Mat_GiantBookTeal", LimenPalette.GiantBookTeal, LimenPalette.GiantBackdropFog, Color.black, 0f);
-        Material matBookTerra = CreateTriToneMat("Mat_GiantBookTerra", LimenPalette.GiantBookTerracotta, LimenPalette.GiantBackdropFog, Color.black, 0f);
-        Material matBookNavy = CreateTriToneMat("Mat_GiantBookNavy", LimenPalette.GiantBookNavy, LimenPalette.GiantBackdropFog, Color.black, 0f);
-        Material matBookOchre = CreateTriToneMat("Mat_GiantBookOchre", LimenPalette.GiantBookOchre, LimenPalette.GiantBackdropFog, Color.black, 0f);
-        Material matBookPages = CreateTriToneMat("Mat_GiantBookPages", LimenPalette.GiantBookPages, LimenPalette.GiantBackdropFog, Color.black, 0f);
+        Material matBookTeal = CreateTriTonePbrMat(
+            "Mat_GiantBooksLeft", LimenPalette.GiantBookOchre, LimenPalette.GiantBackdropFog,
+            texBooksLeftAlbedo, texBooksLeftNormal,
+            bumpScale: 0.85f, smoothness: 0.36f,
+            albedoGain: new Vector4(1.12f, 1.08f, 1.04f, 1.00f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.08f, 0.92f),
+            usePbrMode: 2.0f);
+        Material matBookTerra = CreateTriTonePbrMat(
+            "Mat_GiantBooksRight", LimenPalette.GiantBookTeal, LimenPalette.GiantBackdropFog,
+            texBooksRightAlbedo, texBooksRightNormal,
+            bumpScale: 0.85f, smoothness: 0.36f,
+            albedoGain: new Vector4(1.12f, 1.08f, 1.04f, 1.00f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.08f, 0.92f),
+            usePbrMode: 2.0f);
+        Material matBookNavy = CreateTriTonePbrMat(
+            "Mat_GiantBooksFlat", LimenPalette.GiantBookTerracotta, LimenPalette.GiantBackdropFog,
+            texBooksFlatAlbedo, texBooksFlatNormal,
+            bumpScale: 0.85f, smoothness: 0.38f,
+            albedoGain: new Vector4(1.14f, 1.10f, 1.06f, 1.00f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.08f, 0.94f),
+            usePbrMode: 2.0f);
+        Material matBookOchre = matBookTeal;
+        Material matBookPages = matBookNavy;
         Material matGiantBrass = CreateTriTonePbrMat(
             "Mat_GiantBrassLamp", LimenPalette.PlaqueBrassLit, LimenPalette.GiantBackdropFog,
             texGiantLampAlbedo, texGiantLampNormal,
@@ -792,9 +834,9 @@ public static class LimenSceneBuilder
         worldMgr.atticRoofRoot = roofRoot.transform;
 
         BuildAtticShelfAndFurniture(
-            atticRoot.transform, worldMgr, matCedar, matRelicPedestalStone, matBrass,
+            atticRoot.transform, worldMgr, matRelicShelfHero, matRelicPedestalStone, matBrass,
             new[] { matRelic1Sandstone, matRelic2Obsidian, matRelic3BronzeCube },
-            matAtticOilLantern);
+            matAtticOilLantern, matAtticBenchHero);
 
         // Soft-edged volumetric Sunbeam Shaft aligned strictly with dust motes via FromToRotation(Vector3.down, dir)!
         Vector3 dustStart = new Vector3(-2.40f, 2.90f, 0.10f);
@@ -1042,20 +1084,16 @@ public static class LimenSceneBuilder
     private static void BuildAtticShelfAndFurniture(
         Transform atticRoot, LimenWorldManager worldMgr,
         Material matCedar, Material matPedestalStone, Material matBrassAccent,
-        Material[] relicMaterials, Material matAtticOilLantern)
+        Material[] relicMaterials, Material matAtticOilLantern, Material matAtticBench)
     {
         GameObject shelfRoot = new GameObject("RelicShelfAltar");
         shelfRoot.transform.SetParent(atticRoot, false);
         shelfRoot.transform.localPosition = new Vector3(-1.38f, 0f, 0.25f);
         shelfRoot.transform.localRotation = Quaternion.Euler(0f, 38f, 0f);
 
-        // Console widened +0.16m toward front-right (+X) to seat the Victorian Brass Oil Lantern cleanly beside the 3 relic pedestals
-        var shelfCedar = new List<CombineInstance>();
-        AddPart(shelfCedar, ProceduralGeometry.CreateChamferedBox(new Vector3(1.34f, 0.07f, 0.42f), 0.04f, 0.76f), new Vector3(0.08f, 0.94f, 0f), Quaternion.identity);
-        AddPart(shelfCedar, ProceduralGeometry.CreateChamferedBox(new Vector3(1.26f, 0.05f, 0.36f), 0.04f, 0.74f), new Vector3(0.08f, 0.48f, 0f), Quaternion.identity);
-        AddPart(shelfCedar, ProceduralGeometry.CreateChamferedBox(new Vector3(0.08f, 0.92f, 0.38f), 0.04f, 0.60f), new Vector3(-0.52f, 0.46f, 0f), Quaternion.identity);
-        AddPart(shelfCedar, ProceduralGeometry.CreateChamferedBox(new Vector3(0.08f, 0.92f, 0.38f), 0.04f, 0.60f), new Vector3(0.68f, 0.46f, 0f), Quaternion.identity);
-        CreateMeshObject("RelicShelfConsole", shelfRoot.transform, SaveMesh(ProceduralGeometry.CombineMeshes(shelfCedar, "Mesh_RelicShelf"), "Mesh_RelicShelf"), matCedar, Vector3.zero, Quaternion.identity);
+        // Sculpted Victorian carved dark walnut & brass 2-tier console altar (1:1 hero replacement, 14,374 tris, flat top flush at exact y = 0.975m, lower shelf at y ≈ 0.261m)
+        Mesh relicShelfMesh = LoadHeroMeshFromBinary("Hero_RelicShelfConsole.lmesh", "Mesh_RelicShelf");
+        CreateMeshObject("RelicShelfConsole", shelfRoot.transform, relicShelfMesh, matCedar, new Vector3(0.08f, 0f, 0f), Quaternion.identity);
 
         // Stepped beveled carved travertine-marble museum pedestal bases + embossed silhouette lower-shelf reliefs (1 merged renderer!)
         // Upper slab top rests at exact y = 1.006m (0.998 + 0.008) for flush hero relic seating
@@ -1065,8 +1103,8 @@ public static class LimenSceneBuilder
             float sx = (i - 1) * 0.34f;
             AddPart(plinthParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.220f, 0.016f, 0.220f), 0.14f, 0.74f, 0.88f), new Vector3(sx, 0.983f, 0f), Quaternion.identity);
             AddPart(plinthParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.180f, 0.016f, 0.180f), 0.14f, 0.80f, 0.92f), new Vector3(sx, 0.998f, 0f), Quaternion.identity);
-            // Embossed museum silhouette relief plaque (Tower Lantern / Star Astrolabe / Mechanical Cube) on lower shelf (y = 0.505m)
-            AddPart(plinthParts, ProceduralGeometry.CreateShelfRelicReliefPlaque(i, $"ShelfRelief_{i}"), new Vector3(sx, 0.505f, 0.01f), Quaternion.Euler(-8f, 0f, 0f));
+            // Embossed museum silhouette relief plaque seated on sculpted lower shelf (y = 0.268m)
+            AddPart(plinthParts, ProceduralGeometry.CreateShelfRelicReliefPlaque(i, $"ShelfRelief_{i}"), new Vector3(sx, 0.268f, 0.01f), Quaternion.Euler(-8f, 0f, 0f));
         }
         CreateMeshObject("RelicShelfSocketsAndArtifacts", shelfRoot.transform, SaveMesh(ProceduralGeometry.CombineMeshes(plinthParts, "Mesh_ShelfSockets"), "Mesh_ShelfSockets"), matPedestalStone, Vector3.zero, Quaternion.identity);
 
@@ -1103,17 +1141,13 @@ public static class LimenSceneBuilder
             Quaternion.Euler(0f, -52f, 0f));
 
         Mesh keepsakeMesh = SaveMesh(ProceduralGeometry.CreateChamferedBox(new Vector3(0.075f, 0.075f, 0.075f), 0.22f, 0.85f, 0.92f, "Mesh_VisitorKeepsake"), "Mesh_VisitorKeepsake");
-        GameObject keepsakeObj = CreateMeshObject("CustomVisitorKeepsake", shelfRoot.transform, keepsakeMesh, matBrassAccent, new Vector3(0.45f, 0.55f, 0.08f), Quaternion.Euler(20f, 35f, 15f));
+        GameObject keepsakeObj = CreateMeshObject("CustomVisitorKeepsake", shelfRoot.transform, keepsakeMesh, matBrassAccent, new Vector3(0.45f, 0.31f, 0.06f), Quaternion.Euler(20f, 35f, 15f));
         keepsakeObj.SetActive(false);
         worldMgr.customVisitorKeepsake = keepsakeObj;
 
-        var benchParts = new List<CombineInstance>();
-        AddPart(benchParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.95f, 0.06f, 0.44f), 0.04f, 0.72f), new Vector3(1.55f, 0.52f, -1.05f), Quaternion.Euler(0, -25f, 0));
-        AddPart(benchParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.08f, 0.50f, 0.38f), 0.04f, 0.60f), new Vector3(1.22f, 0.25f, -0.90f), Quaternion.Euler(0, -25f, 0));
-        AddPart(benchParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.08f, 0.50f, 0.38f), 0.04f, 0.60f), new Vector3(1.88f, 0.25f, -1.20f), Quaternion.Euler(0, -25f, 0));
-        AddPart(benchParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.26f, 0.055f, 0.19f), 0.06f), new Vector3(1.50f, 0.578f, -1.02f), Quaternion.Euler(0, -14f, 0));
-        AddPart(benchParts, ProceduralGeometry.CreateChamferedBox(new Vector3(0.22f, 0.048f, 0.16f), 0.06f), new Vector3(1.52f, 0.63f, -1.04f), Quaternion.Euler(0, -34f, 0));
-        CreateMeshObject("AtticStudyBench", atticRoot, SaveMesh(ProceduralGeometry.CombineMeshes(benchParts, "Mesh_AtticBench"), "Mesh_AtticBench"), matCedar, Vector3.zero, Quaternion.identity);
+        // Sculpted Victorian carved walnut study bench with 2 stacked vintage hardcover books (1:1 hero replacement, 17,324 tris, seat y ≈ 0.535m)
+        Mesh benchHeroMesh = LoadHeroMeshFromBinary("Hero_AtticStudyBench.lmesh", "Mesh_AtticBench");
+        CreateMeshObject("AtticStudyBench", atticRoot, benchHeroMesh, matAtticBench, new Vector3(1.55f, 0f, -1.05f), Quaternion.Euler(0f, -25f, 0f));
     }
 
     private static PortalGate BuildPortalDoor(
@@ -1190,34 +1224,16 @@ public static class LimenSceneBuilder
         AddPart(oakParts, ProceduralGeometry.CreateChamferedBox(new Vector3(2.6f, 34f, 34f), 0.025f), new Vector3(34f, 14.2f, 12.5f), Quaternion.identity);
         CreateMeshObject("ColossalBookshelfFrame", parent, SaveMesh(ProceduralGeometry.CombineMeshes(oakParts, "Mesh_GiantShelfOak"), "Mesh_GiantShelfOak"), matOak, Vector3.zero, Quaternion.identity);
 
-        // 8 Desaturated Colossal Hardcover Cloth-Bound Books
-        var tealCovers = new List<CombineInstance>();
-        var terraCovers = new List<CombineInstance>();
-        var navyCovers = new List<CombineInstance>();
-        var ochreCovers = new List<CombineInstance>();
-        var allPages = new List<CombineInstance>();
-
-        void AddGiantBook(List<CombineInstance> coverList, float t, float h, float d, Vector3 pos, Quaternion rot)
-        {
-            AddPart(coverList, ProceduralGeometry.CreateGiantBookCover(t, h, d), pos, rot);
-            AddPart(allPages, ProceduralGeometry.CreateGiantBookPages(t, h, d), pos, rot);
-        }
-
-        AddGiantBook(ochreCovers, 3.6f, 20.5f, 12.0f, new Vector3(-20.4f, -0.22f, 18.8f), Quaternion.Euler(0, 14f, 0));
-        AddGiantBook(navyCovers,  3.4f, 18.5f, 11.4f, new Vector3(-16.4f, -0.22f, 17.8f), Quaternion.Euler(0, 11f, 0));
-        AddGiantBook(terraCovers, 3.0f, 15.8f, 10.6f, new Vector3(-12.8f, -0.22f, 17.0f), Quaternion.Euler(0, 8f, 0));
-        AddGiantBook(tealCovers,  2.8f, 14.2f, 10.2f, new Vector3(-7.5f,  -0.22f, 16.5f), Quaternion.Euler(0, 6f, 16f));
-
-        AddGiantBook(ochreCovers, 2.8f, 11.8f, 13.5f, new Vector3(17.2f, 1.18f, 17.2f), Quaternion.Euler(0, -10f, 90f));
-        AddGiantBook(terraCovers, 2.5f, 10.6f, 12.6f, new Vector3(16.6f, 3.82f, 16.9f), Quaternion.Euler(0, -4f, 90f));
-        AddGiantBook(tealCovers,  3.3f, 19.2f, 11.5f, new Vector3(19.6f, -0.22f, 18.2f), Quaternion.Euler(0, -11f, 0));
-        AddGiantBook(navyCovers,  3.5f, 17.0f, 11.0f, new Vector3(23.5f, -0.22f, 18.9f), Quaternion.Euler(0, -14f, 0));
-
-        CreateMeshObject("GiantBooks_Teal", parent, SaveMesh(ProceduralGeometry.CombineMeshes(tealCovers, "Mesh_GiantBooksTeal"), "Mesh_GiantBooksTeal"), matTeal, Vector3.zero, Quaternion.identity);
-        CreateMeshObject("GiantBooks_Terracotta", parent, SaveMesh(ProceduralGeometry.CombineMeshes(terraCovers, "Mesh_GiantBooksTerra"), "Mesh_GiantBooksTerra"), matTerra, Vector3.zero, Quaternion.identity);
-        CreateMeshObject("GiantBooks_Navy", parent, SaveMesh(ProceduralGeometry.CombineMeshes(navyCovers, "Mesh_GiantBooksNavy"), "Mesh_GiantBooksNavy"), matNavy, Vector3.zero, Quaternion.identity);
-        CreateMeshObject("GiantBooks_Ochre", parent, SaveMesh(ProceduralGeometry.CombineMeshes(ochreCovers, "Mesh_GiantBooksOchre"), "Mesh_GiantBooksOchre"), matOchre, Vector3.zero, Quaternion.identity);
-        CreateMeshObject("GiantBooks_Pages", parent, SaveMesh(ProceduralGeometry.CombineMeshes(allPages, "Mesh_GiantBooksPages"), "Mesh_GiantBooksPages"), matPages, Vector3.zero, Quaternion.identity);
+        // 3 Sculpted Colossal Antique Hardcover Book-Stack Heroes (replaces 5 flat procedural book renderers -> -2 renderers!)
+        // Left: 4 books (3 standing ochre/navy/terracotta + 1 leaning teal toward attic center, 16,950 tris)
+        // Right: 2 standing books (teal + navy behind lamp, 18,164 tris)
+        // Flat: 2 flat-stacked books (ochre + terracotta, exact top flush at y = -0.22 + 5.29 = 5.07m supporting GiantBrassDeskLamp, 18,256 tris)
+        Mesh booksLeftMesh = LoadHeroMeshFromBinary("Hero_GiantBooksLeft.lmesh", "Mesh_GiantBooksLeft");
+        Mesh booksRightMesh = LoadHeroMeshFromBinary("Hero_GiantBooksRight.lmesh", "Mesh_GiantBooksRight");
+        Mesh booksFlatMesh = LoadHeroMeshFromBinary("Hero_GiantBooksFlat.lmesh", "Mesh_GiantBooksFlat");
+        CreateMeshObject("GiantBooks_Left", parent, booksLeftMesh, matTeal, new Vector3(-14.6f, -0.22f, 18.0f), Quaternion.Euler(0f, 10f, 0f));
+        CreateMeshObject("GiantBooks_Right", parent, booksRightMesh, matTerra, new Vector3(22.8f, -0.22f, 18.5f), Quaternion.Euler(0f, -12f, 0f));
+        CreateMeshObject("GiantBooks_Flat", parent, booksFlatMesh, matNavy, new Vector3(11.6f, -0.22f, 17.0f), Quaternion.Euler(0f, -6f, 0f));
 
         // REAL-WORLD SCALE CLUE #1: Colossal Chamfered Wooden Ruler (0..30 CM!) resting flat right beside the unfolded Attic!
         Mesh rulerMesh = SaveMesh(ProceduralGeometry.CreateGiantRulerMesh(15.5f, 0.34f, 2.5f, "Mesh_GiantRuler"), "Mesh_GiantRuler");
@@ -1392,10 +1408,22 @@ public static class LimenSceneBuilder
         }
         CreateMeshObject("CityTerraceAndPedestal", cityRoot.transform, SaveMesh(ProceduralGeometry.CombineMeshes(terraceParts, "Mesh_CityTerrace"), "Mesh_CityTerrace"), matPedestal, Vector3.zero, Quaternion.identity);
 
-        // Interactive Glowing Amber Miniature Accent Tower (proportionally clamped miniature ledges & spire!)
+        Texture2D texMiniTowerAlbedo = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_MiniHeroTower_Albedo.png", isNormalMap: false, maxSize: 512, TextureWrapMode.Clamp);
+        Texture2D texMiniTowerNormal = LoadAndConfigurePbrTexture($"{PbrTexDir}/Limen_MiniHeroTower_Normal.png", isNormalMap: true,  maxSize: 512, TextureWrapMode.Clamp);
+        Material matMiniHeroTower = CreateTriTonePbrMat(
+            "Mat_MiniHeroTower", LimenPalette.CityPedestal, LimenPalette.CitySky,
+            texMiniTowerAlbedo, texMiniTowerNormal,
+            bumpScale: 0.85f, smoothness: 0.44f,
+            albedoGain: new Vector4(1.16f, 1.12f, 1.06f, 1.00f),
+            tileScale: new Vector4(1.0f, 1.0f, 1.25f, 0.96f),
+            stencilRef: 1, stencilComp: CompareFunction.Equal,
+            emission: LimenPalette.WarmAmberSafe, emissionStrength: 0.24f,
+            keyLightColor: citySunKey, usePbrMode: 2.0f);
+
+        // Interactive Sculpted Art-Deco Sandstone & Brass Miniature Hero Tower (1:1 hero replacement, 17,128 tris, H = 0.31m)
         Vector3 miniHeroPos = new Vector3(pedCenter.x + 0.12f, 0.96f, pedCenter.z + 0.06f);
-        Mesh miniHeroMesh = SaveMesh(ProceduralGeometry.CreateSteppedMonolith(0.13f, 0.13f, 0.28f, 3, 777, "Mesh_MiniHeroTower", isMiniature: true), "Mesh_MiniHeroTower");
-        GameObject miniHeroObj = CreateMeshObject("MiniHeroTower", cityRoot.transform, miniHeroMesh, matAccent, miniHeroPos, Quaternion.identity);
+        Mesh miniHeroMesh = LoadHeroMeshFromBinary("Hero_MiniHeroTower.lmesh", "Mesh_MiniHeroTower");
+        GameObject miniHeroObj = CreateMeshObject("MiniHeroTower", cityRoot.transform, miniHeroMesh, matMiniHeroTower, miniHeroPos, Quaternion.identity);
         worldMgr.miniHeroTower = miniHeroObj.transform;
         worldMgr.miniHeroTowerRenderer = miniHeroObj.GetComponent<MeshRenderer>();
 
